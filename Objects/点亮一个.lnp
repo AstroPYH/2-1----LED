@@ -1,0 +1,3 @@
+".\Objects\project.obj" 
+TO ".\Objects\点亮一个" 
+PRINT(".\Listings\点亮一个.m51") RAMSIZE(256) 

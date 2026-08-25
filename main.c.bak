@@ -1,0 +1,31 @@
+#include <reg52.h>
+typedef unsigned char uchar;
+typedef unsigned int  uint;
+
+sbit BEEP = P2^3;
+
+// 毫秒级简单延时（粗略延时，适配51单片机11.0592MHz晶振）
+void DelayMs(uint ms)
+{
+    uint i,j;
+    for(i=ms; i>0; i--)
+        for(j=110; j>0; j--);
+}
+
+// 蜂鸣器鸣叫指定时长
+void BeepPlay(uint ms)
+{
+    BEEP = 0;   // PNP管导通，蜂鸣器响
+    DelayMs(ms);
+    BEEP = 1;   // 关闭蜂鸣器
+}
+
+void main(void)
+{
+    BEEP = 1;   // 上电默认关闭蜂鸣器
+    while(1)
+    {
+        BeepPlay(200);  // 滴200ms
+        DelayMs(800);   // 停顿800ms
+    }
+}
